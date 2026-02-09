@@ -1,0 +1,23 @@
+name: Build Docker Image (Downloadable)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build image
+        run: docker build -t myapp:latest .
+
+      - name: Save image to tar
+        run: docker save myapp:latest | gzip > myapp.tar.gz
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: docker-image
+          path: myapp.tar.gz
