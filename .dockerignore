@@ -1,0 +1,51 @@
+# Version control
+.git
+.gitignore
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.egg-info/
+.eggs/
+
+# Build / output
+build/
+dist/
+output/
+outputs/
+checkpoints/
+logs/
+*.log
+
+# Data (comes from S3 in SageMaker)
+data/
+*.jsonl
+
+# Documentation (not needed in container)
+*.md
+*.txt
+!requirements.txt
+
+# Scripts not used inside container
+build_and_push.sh
+build_and_push.ps1
+
+# IDE / env
+.vscode/
+.idea/
+.env
+.env.*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Docker
+Dockerfile
+.dockerignore

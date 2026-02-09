@@ -1,0 +1,52 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+env/
+*.egg-info/
+.eggs/
+dist/
+build/
+*.egg
+.pytest_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Output / checkpoints
+output/
+logs/
+*.ckpt
+checkpoints/
+opt/ml/
+
+# Data (local/sample data; keep structure in repo if needed)
+data/
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# IDE / editors
+.idea/
+.vscode/
+.cursor/
+*.swp
+*~
+*.sublime-*
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Local / generated
+*.log
+.cache/
+*.local
