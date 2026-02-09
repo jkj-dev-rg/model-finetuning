@@ -9,6 +9,16 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Free disk space on runner
+        uses: jlumbroso/free-disk-space@main
+        with:
+          tool-cache: true
+          android: true
+          dotnet: true
+          haskell: true
+          large-packages: true
+          swap-storage: true
+
       - name: Build image (show full logs)
         run: |
           set -euxo pipefail
@@ -19,14 +29,14 @@ jobs:
           set -eux
           docker images | head -n 20
 
-      - name: Save image to tar (no gzip)
+      - name: Save image (gzip + split into 1.9GB parts)
         run: |
           set -eux
-          docker save myapp:latest -o myapp.tar
-          ls -lh myapp.tar
+          docker save myapp:latest | gzip | split -b 1900m - myapp.tar.gz.part-
+          ls -lh myapp.tar.gz.part-*
 
-      - name: Upload artifact
+      - name: Upload artifact parts
         uses: actions/upload-artifact@v4
         with:
           name: docker-image
-          path: myapp.tar
+          path: myapp.tar.gz.part-*
